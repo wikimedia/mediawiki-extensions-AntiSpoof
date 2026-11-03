@@ -41,7 +41,8 @@
 			"AntiSpoofPreAuthenticationProvider": {
 				"class": "MediaWiki\\Extension\\AntiSpoof\\AntiSpoofPreAuthenticationProvider",
 				"services": [
-					"PermissionManager"
+					"PermissionManager",
+					"UserFactory"
 				]
 			}
 		}

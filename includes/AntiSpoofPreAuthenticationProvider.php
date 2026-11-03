@@ -26,6 +26,7 @@ use MediaWiki\Language\RawMessage;
 use MediaWiki\Message\Message;
 use MediaWiki\Permissions\PermissionManager;
 use MediaWiki\User\User;
+use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserIdentity;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
@@ -38,18 +39,27 @@ class AntiSpoofPreAuthenticationProvider extends AbstractPreAuthenticationProvid
 	/** @var PermissionManager */
 	private $permissionManager;
 
+	/** @var UserFactory */
+	private $userFactory;
+
 	/**
 	 * @param PermissionManager $permissionManager
+	 * @param UserFactory $userFactory
 	 * @param array $params Options:
 	 * - antiSpoofAccounts: (bool) stop spoofed accounts from being created. When false, only log.
 	 */
-	public function __construct( PermissionManager $permissionManager, array $params = [] ) {
+	public function __construct(
+		PermissionManager $permissionManager,
+		UserFactory $userFactory,
+		array $params = []
+	) {
 		global $wgAntiSpoofAccounts;
 
 		$params += [ 'antiSpoofAccounts' => $wgAntiSpoofAccounts ];
 
 		$this->antiSpoofAccounts = $params['antiSpoofAccounts'];
 		$this->permissionManager = $permissionManager;
+		$this->userFactory = $userFactory;
 	}
 
 	/** @inheritDoc */
@@ -105,9 +115,20 @@ class AntiSpoofPreAuthenticationProvider extends AbstractPreAuthenticationProvid
 				] );
 
 				if ( $active ) {
+					// Don't disclose hidden usernames, see ApiAntiSpoof
 					$list = [];
+					$hiddenCount = 0;
 					foreach ( $conflicts as $simUser ) {
-						$list[] = "* " . wfMessage( 'antispoof-conflict-item', $simUser )->plain();
+						$simUserObj = $this->userFactory->newFromName( $simUser );
+						if ( !$simUserObj || $simUserObj->isHidden() ) {
+							$hiddenCount++;
+						} else {
+							$list[] = "* " . wfMessage( 'antispoof-conflict-item', $simUser )->plain();
+						}
+					}
+					if ( $hiddenCount ) {
+						$list[] = "* " . wfMessage( 'antispoof-conflict-hidden-item' )
+							->numParams( $hiddenCount )->plain();
 					}
 					$list = implode( "\n", $list );
 

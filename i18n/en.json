@@ -12,6 +12,7 @@
 	"antispoof-conflict": "{{int:antispoof-conflict-top|$1|$2}}\n\n$3\n\n{{int:antispoof-conflict-bottom}}",
 	"antispoof-conflict-top": "The username \"$1\" is too similar to the following {{PLURAL:$2|username|usernames}}:",
 	"antispoof-conflict-item": "$1",
+	"antispoof-conflict-hidden-item": "{{PLURAL:$1|A hidden username|$1 hidden usernames}}",
 	"antispoof-conflict-bottom": "Please choose another username.",
 	"antispoof-name-illegal": "To prevent confusion, the username \"$1\" cannot be used: $2.\nPlease choose another username.",
 	"antispoof-bad-char": "$1 ($2)",
