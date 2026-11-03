@@ -8,6 +8,7 @@ use MediaWiki\Extension\AntiSpoof\SpoofUser;
 use MediaWiki\Status\Status;
 use MediaWiki\Tests\Unit\Auth\AuthenticationProviderTestTrait;
 use MediaWiki\User\User;
+use MediaWiki\User\UserFactory;
 
 /**
  * @covers \MediaWiki\Extension\AntiSpoof\AntiSpoofPreAuthenticationProvider
@@ -23,6 +24,7 @@ class AntiSpoofPreAuthenticationProviderTest extends MediaWikiIntegrationTestCas
 		$this->overrideConfigValue( 'AntiSpoofAccounts', false );
 		$provider = new AntiSpoofPreAuthenticationProvider(
 			$this->getServiceContainer()->getPermissionManager(),
+			$this->getServiceContainer()->getUserFactory(),
 			$params
 		);
 		$this->initProvider( $provider, null, null, $this->getServiceContainer()->getAuthManager() );
@@ -53,6 +55,7 @@ class AntiSpoofPreAuthenticationProviderTest extends MediaWikiIntegrationTestCas
 		$provider = $this->getMockBuilder( AntiSpoofPreAuthenticationProvider::class )
 			->setConstructorArgs( [
 				$this->getServiceContainer()->getPermissionManager(),
+				$this->getServiceContainer()->getUserFactory(),
 				[ 'antiSpoofAccounts' => $enabled ]
 			] )
 			->onlyMethods( [ 'getSpoofUser' ] )->getMock();
@@ -100,5 +103,41 @@ class AntiSpoofPreAuthenticationProviderTest extends MediaWikiIntegrationTestCas
 			'conflicts w/ fake skipping' => [ true, true, [ 'x' ], false, [ $skip ], 'antispoof-conflict' ],
 			'illegal takes priority' => [ true, false, [ 'x' ], false, [], 'antispoof-name-illegal' ],
 		];
+	}
+
+	public function testConflictErrorDoesNotDiscloseHiddenUsers() {
+		$users = [
+			'Visible' => false,
+			'Hidden1' => true,
+			'Hidden2' => true,
+		];
+		$userFactory = $this->createMock( UserFactory::class );
+		$userFactory->method( 'newFromName' )->willReturnCallback( function ( $name ) use ( $users ) {
+			$user = $this->createMock( User::class );
+			$user->method( 'isHidden' )->willReturn( $users[$name] );
+			return $user;
+		} );
+
+		$provider = $this->getMockBuilder( AntiSpoofPreAuthenticationProvider::class )
+			->setConstructorArgs( [
+				$this->getServiceContainer()->getPermissionManager(),
+				$userFactory,
+				[ 'antiSpoofAccounts' => true ]
+			] )
+			->onlyMethods( [ 'getSpoofUser' ] )->getMock();
+		$spoofUser = $this->createMock( SpoofUser::class );
+		$spoofUser->method( 'isLegal' )->willReturn( true );
+		$spoofUser->method( 'getConflicts' )->willReturn( array_keys( $users ) );
+		$provider->method( 'getSpoofUser' )->willReturn( $spoofUser );
+		$this->initProvider( $provider, null, null, $this->getServiceContainer()->getAuthManager() );
+
+		$status = $provider->testForAccountCreation( new User(), new User(), [] );
+
+		$this->assertStatusError( 'antispoof-conflict', $status );
+		$text = Status::wrap( $status )->getMessage( false, false, 'en' )->plain();
+		$this->assertStringContainsString( 'Visible', $text );
+		$this->assertStringContainsString( '2 hidden usernames', $text );
+		$this->assertStringNotContainsString( 'Hidden1', $text );
+		$this->assertStringNotContainsString( 'Hidden2', $text );
 	}
 }

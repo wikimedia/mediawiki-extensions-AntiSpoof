@@ -14,6 +14,7 @@
 	"antispoof-conflict": "See:\n* {{msg-mw|antispoof-conflict-top}}\n* {{msg-mw|antispoof-conflict-item}}\n* {{msg-mw|antispoof-conflict-bottom}}",
 	"antispoof-conflict-top": "Account creation error message because attempted username is too similar to existing username(s).\n\nParameters:\n* $1 - the username that someone wanted to create\n* $2 - number of usernames that triggered the error",
 	"antispoof-conflict-item": "{{notranslate}}\nParameters:\n* $1 - username",
+	"antispoof-conflict-hidden-item": "List item shown in {{msg-mw|antispoof-conflict}} in place of conflicting usernames that are hidden (suppressed), so their names are not disclosed.\n\nParameters:\n* $1 - number of hidden conflicting usernames",
 	"antispoof-conflict-bottom": "Suggestion for user that tried to create a user with a name that was not accepted.",
 	"antispoof-name-illegal": "Account creation error message because a user account creation rule was violated. Parameters:\n* $1 is the username that someone wanted to create\n* $2 is the error message. One of {{msg-mw|antispoof-badtype}}, {{msg-mw|antispoof-empty}}, {{msg-mw|antispoof-prohibited}} and others.",
 	"antispoof-bad-char": "{{Optional}}\nIt is not a complete message, but a template for designator of a bad character, so localization can format it properly. Parameters:\n* $1 is the bad character itself.\n* $2 is the Unicode code point of bad character (\"U+\" followed by hex number).",
