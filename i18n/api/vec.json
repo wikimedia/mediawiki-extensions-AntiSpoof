@@ -1,0 +1,11 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"apihelp-antispoof-summary": "Controła un nome utensa co i controłi de normałizasion de AntiSpoof.",
+	"apihelp-antispoof-param-username": "El nome utensa da controłar co AntiSpoof.",
+	"apihelp-antispoof-example-1": "Controła el nome utensa \"Foo\" co AntiSpoof",
+	"apihelp-createaccount-param-ignoreantispoof": "Ignora i controłi contro i nomi inganevołi (ghe vołe el dirito <code>override-antispoof</code>)."
+}
