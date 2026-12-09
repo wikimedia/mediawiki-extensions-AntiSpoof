@@ -2,22 +2,25 @@
 	"@metadata": {
 		"authors": [
 			"Candalua",
-			"GatoSelvadego"
+			"GatoSelvadego",
+			"Vajotwo"
 		]
 	},
 	"antispoof-desc": "Inpedisse la creazion de account con carateri missià, nomi utente che genera confusion o che se someja massa tra de lori.",
-	"antispoof-conflict-top": "El nome \"$1\" el xe someja massa {{PLURAL:$2|a l'utensa esistente|a le seguenti $2 utense}}:",
-	"antispoof-conflict-bottom": "Sièglite n'antro nome.",
-	"antispoof-name-illegal": "El nome \"$1\" no'l xe mìa permesso, par evitar confusion o utilizi fraudolenti: $2.\nSiegli n'altro nome, par piaser.",
-	"antispoof-badtype": "Tipo de dati mìa giusto.",
-	"antispoof-empty": "Stringa voda",
-	"antispoof-prohibited": "Contien el caratere mìa consentio $1",
-	"antispoof-combining": "Scuminsia có ła conbinasion de carateri $1",
-	"antispoof-unassigned": "Contien el caratere nó asegnà $1",
-	"antispoof-deprecated": "Contien el caratere deprecà $1",
-	"antispoof-noletters": "No ghe xe letere",
-	"antispoof-mixedscripts": "Conbinazion de sistemi de scritura mìa conpatibili",
-	"antispoof-tooshort": "Nome in forma canonica massa curto",
+	"antispoof-conflict-top": "El nome utensa \"$1\" el someja masa {{PLURAL:$2|al seguente nome utensa|ai seguenti nomi utensa}}:",
+	"antispoof-conflict-bottom": "Sieli un altro nome utensa, par piazer.",
+	"antispoof-name-illegal": "Par evitar confusion, el nome utensa \"$1\" no'l poł èsar doparà: $2.\nSieli un altro nome utensa, par piazer.",
+	"antispoof-badtype": "El nome utensa fornìo el xe de un tipo mìa vàłido",
+	"antispoof-empty": "No xe stà fornìo nissun nome utensa",
+	"antispoof-prohibited": "I nomi utensa no i poł contenjer el caràtere \"$1\" parché el xe vietà",
+	"antispoof-combining": "I nomi utensa no i poł contenjer el caràtere conbinante \"$1\"",
+	"antispoof-unassigned": "I nomi utensa no i poł contenjer el caràtere \"$1\" parché el xe sconosùo",
+	"antispoof-deprecated": "I nomi utensa no i poł contenjer el caràtere \"$1\" parché el xe deprecà",
+	"antispoof-noletters": "I nomi utensa no i poł èsar conposti soło da sìfre o segni de puntejadura",
+	"antispoof-mixedscripts": "I nomi utensa no i poł contenjer caràteri de sistemi de scritura difarenti",
+	"antispoof-tooshort": "El nome utensa che te ghe fornìo el xe masa curto",
 	"antispoof-ignore": "Ignora i contròli del spoofing",
+	"antispoof-ignore-help": "El parmete a łe utense co diriti sufisienti de crear na utensa anca se el so nome el someja a cueło de na utensa esistente.",
+	"action-override-antispoof": "ignorar i controłi contro i nomi inganevołi",
 	"right-override-antispoof": "Ignora le verifiche de spoofing"
 }
