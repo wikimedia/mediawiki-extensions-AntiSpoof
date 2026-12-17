@@ -9,6 +9,7 @@
 	},
 	"antispoof-desc": "Bloquea a creación de contas con nomes de usuario confusos, con letras de alfabetos mesturados ou similares a outros nomes existentes",
 	"antispoof-conflict-top": "O nome de usuario \"$1\" é moi similar {{PLURAL:$2|ao seguinte nome|aos seguintes nomes}} de usuario:",
+	"antispoof-conflict-hidden-item": "{{PLURAL:$1|Un nome de usuario agochado|$1 nomes de usuario agochados}}",
 	"antispoof-conflict-bottom": "Por favor, escolle outro nome de usuario.",
 	"antispoof-name-illegal": "Para evitar confusións, non podes utilizar o nome de usuario \"$1\": $2.\nPor favor, escolle outro nome de usuario.",
 	"antispoof-badtype": "O nome de usuario indicado é dun tipo non válido",
