@@ -13,6 +13,7 @@
 	},
 	"antispoof-desc": "Verhindert die Erstellung von Benutzerkonten mit gemischten Zeichensätzen, verwirrenden und ähnlichen Benutzernamen",
 	"antispoof-conflict-top": "Der Benutzername „$1“ ist {{PLURAL:$2|dem|den}} folgenden Benutzernamen zu ähnlich:",
+	"antispoof-conflict-hidden-item": "{{PLURAL:$1|Ein versteckter Benutzername|$1 versteckte Benutzernamen}}",
 	"antispoof-conflict-bottom": "Bitte {{#FORMAL:wähle|wählen Sie}} einen anderen Benutzernamen.",
 	"antispoof-name-illegal": "Um Verwechslungen zu vermeiden, kann der Benutzername „$1“ nicht verwendet werden: $2.\n{{#FORMAL:Bitte wähle|Bitte wählen Sie}} einen anderen Benutzernamen.",
 	"antispoof-bad-char": "$1 ($2)",
