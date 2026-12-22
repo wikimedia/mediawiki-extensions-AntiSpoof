@@ -17,11 +17,13 @@
 			"Wladek92",
 			"Yasten",
 			"Mahabarata",
-			"SleaY"
+			"SleaY",
+			"Escargot bleu"
 		]
 	},
 	"antispoof-desc": "Bloque la création de comptes ayant des noms d’utilisateur similaires, utilisant diverses écritures, ou pouvant prêter à confusion",
 	"antispoof-conflict-top": "Le nom « $1 » ressemble trop {{PLURAL:$2|à l’utilisateur suivant|aux utilisateurs suivants}} :",
+	"antispoof-conflict-hidden-item": "{{PLURAL:$1|Un nom d'utilisateur caché|$1 noms d'utilisateur cachés}}",
 	"antispoof-conflict-bottom": "Veuillez choisir un autre nom d’utilisateur.",
 	"antispoof-name-illegal": "Afin d’éviter les confusions, le nom d’utilisateur « $1 » n’est pas autorisé : $2.\nVeuillez choisir un autre nom d’utilisateur.",
 	"antispoof-bad-char": "$1 ($2)",

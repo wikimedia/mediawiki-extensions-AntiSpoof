@@ -16,6 +16,7 @@
 	},
 	"antispoof-desc": "여러 문자 체계를 섞은 이름이나, 혼동될 수 있고 비슷한 이름의 계정 만들기를 차단합니다",
 	"antispoof-conflict-top": "\"$1\" 계정 이름은 다음 {{PLURAL:$2|사용자 이름}}과 너무 비슷합니다:",
+	"antispoof-conflict-hidden-item": "{{PLURAL:$1|숨겨진 사용자 이름 $1개}}",
 	"antispoof-conflict-bottom": "다른 사용자 이름을 선택하세요.",
 	"antispoof-name-illegal": "혼동을 방지하기 위해 \"$1\"사용자 이름을 사용할 수 없습니다: $2.\n다른 사용자 이름을 지정해 주십시오.",
 	"antispoof-badtype": "제공된 사용자 이름은 유효하지 않은 유형입니다",
