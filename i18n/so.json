@@ -6,6 +6,7 @@
 	},
 	"antispoof-desc": "Wuxuu xannibayaa samaynta koontooyinka wata magacyada isticmaalaha ee faraha isku dhex qasan, wareerka keena, ama isu eg",
 	"antispoof-conflict-top": "Magaca isticmaalaha \"$1\" wuxuu aad ugu dhow yahay {{PLURAL:$2|magaca isticmaalaha|magacyada isticmaalaha}} ee soo socda:",
+	"antispoof-conflict-hidden-item": "{{PLURAL:$1|Magac isticmaale oo qarsoon|$1 magac isticmaale oo qarsoon}}",
 	"antispoof-conflict-bottom": "Fadlan dooro magac isticmaale kale.",
 	"antispoof-name-illegal": "Si looga fogaado jahwareer, magaca isticmaalaha \"$1\" lama isticmaali karo: $2.\nFadlan dooro magac isticmaale oo kale.",
 	"antispoof-badtype": "Nooca magaca isticmaalaha ee la bixiyey sax ma aha",
