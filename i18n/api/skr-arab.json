@@ -1,0 +1,11 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-antispoof-summary": "AntiSpoof دیاں معمول بݨاوݨ جانچاں دے خلاف ہک ورتݨ آلا ناں جانچو۔",
+	"apihelp-antispoof-param-username": "AntiSpoof دے خلاف جانچݨ کیتے ورتݨ آلا ناں۔",
+	"apihelp-antispoof-example-1": "AntiSpoof دے خلاف ورتݨ آلا ناں \"Foo\" جانچو",
+	"apihelp-createaccount-param-ignoreantispoof": "دھوکہ جانچاں نظر انداز کرو (<code>override-antispoof</code> حق چاہیدا ہے)۔"
+}
